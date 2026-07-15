@@ -1,0 +1,73 @@
+{
+  "name": "@sila-chain/spec-test-util",
+  "version": "1.44.0",
+  "description": "Spec test suite generator from yaml test files",
+  "author": "Sila Systems",
+  "license": "Apache-2.0",
+  "bugs": {
+    "url": "https://github.com/sila-chain-dev/spec-test-util/issues"
+  },
+  "homepage": "https://github.com/sila-chain-dev/spec-test-util#readme",
+  "type": "module",
+  "exports": {
+    ".": {
+      "bun": "./src/index.ts",
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js"
+    },
+    "./downloadTests": {
+      "bun": "./src/downloadTests.ts",
+      "types": "./lib/downloadTests.d.ts",
+      "import": "./lib/downloadTests.js"
+    },
+    "./downloadNightlyTests": {
+      "bun": "./src/downloadNightlyTests.ts",
+      "types": "./lib/downloadNightlyTests.d.ts",
+      "import": "./lib/downloadNightlyTests.js"
+    }
+  },
+  "files": [
+    "src",
+    "lib",
+    "!**/*.tsbuildinfo"
+  ],
+  "bin": {
+    "sil2-spec-test-download": "lib/downloadTestsCli.js"
+  },
+  "scripts": {
+    "clean": "rm -rf lib && rm -f *.tsbuildinfo",
+    "build": "tsgo -p tsconfig.build.json",
+    "build:release": "pnpm clean && pnpm build",
+    "build:watch": "pnpm run build --watch",
+    "check-build": "node -e \"(async function() { await import('./lib/downloadTests.js') })()\"",
+    "check-types": "tsgo",
+    "lint": "biome check src/ test/",
+    "lint:fix": "pnpm run lint --write",
+    "test": "pnpm test:unit && pnpm test:e2e",
+    "test:unit": "vitest run --project unit --project unit-minimal",
+    "test:e2e": "vitest run --project e2e --project e2e-mainnet",
+    "check-readme": "pnpm exec ts-node ../../scripts/check_readme.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sila-chain-dev/spec-test-util.git"
+  },
+  "keywords": [
+    "sila",
+    "sil-consensus",
+    "beacon",
+    "blockchain"
+  ],
+  "dependencies": {
+    "@sila-chain/utils": "git+https://github.com/sila-chain-dev/utils.git#v1.44.0-sila.1",
+    "rimraf": "^4.4.1",
+    "snappyjs": "^0.7.0",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "@sila-chain/ssz": "^1.4.0",
+    "@sila-chain/types": "^1.44.0",
+    "vitest": "catalog:"
+  },
+  "gitHead": "e3d733b7b5107122ff90fc89021a9ab404198c39"
+}
